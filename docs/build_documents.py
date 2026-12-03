@@ -130,6 +130,8 @@ def title_lines(kind: str) -> list[tuple[str, int, bool]]:
             ("по учебной практике УП.01", 14, False),
             ("профессионального модуля ПМ.01", 14, False),
             ("«Разработка модулей программного обеспечения»", 14, False),
+            ("", 14, False),
+            ("на тему: «Система учёта успеваемости студентов»", 14, False),
         ]
     else:
         main = [
@@ -249,10 +251,15 @@ def configure_docx(document: Document, hide_first_page_number: bool) -> None:
             sect_pr.remove(existing)
     hyphenation = OxmlElement("w:autoHyphenation")
     hyphenation.set(qn("w:val"), "true")
-    sect_pr.append(hyphenation)
     hyphenation_zone = OxmlElement("w:hyphenationZone")
     hyphenation_zone.set(qn("w:val"), "425")
-    sect_pr.append(hyphenation_zone)
+    doc_grid = sect_pr.find(qn("w:docGrid"))
+    if doc_grid is not None:
+        doc_grid.addprevious(hyphenation)
+        doc_grid.addprevious(hyphenation_zone)
+    else:
+        sect_pr.append(hyphenation)
+        sect_pr.append(hyphenation_zone)
 
 
 def add_paragraph(
@@ -810,7 +817,8 @@ def build_docx_report(toc_pages: dict[str, int]) -> Path:
         document,
         "Для перехода к репозиторию достаточно навести камеру телефона "
         "на QR-код или открыть ссылку в браузере. Репозиторий содержит "
-        "исходный код, автоматические тесты, README.md и материалы отчёта.",
+        "исходный код, автоматические тесты, README.md и материалы отчёта. "
+        "Сведения о репозитории приведены в таблице 9, QR-код — на рисунке 9.",
         first_indent=False,
         space_before=10,
     )
@@ -839,6 +847,12 @@ def build_docx_report(toc_pages: dict[str, int]) -> Path:
         "ПРИЛОЖЕНИЕ 3 — РЕЗУЛЬТАТЫ АВТОМАТИЧЕСКИХ ТЕСТОВ",
         level=1,
         page_break_before=True,
+    )
+    add_paragraph(
+        document,
+        "Полный вывод автоматических тестов приведён в листинге 7.",
+        first_indent=False,
+        space_after=4,
     )
     pytest_text = (DOCS / "pytest_output.txt").read_text(encoding="utf-8")
     add_docx_code(
@@ -1146,7 +1160,7 @@ def pdf_title_lines(kind: str) -> list[tuple[str, int, bool]]:
 def draw_title_page(canvas, doc, kind: str = "report") -> None:
     canvas.saveState()
     lines = pdf_title_lines(kind)
-    y = A4[1] - 25 * mm
+    y = A4[1] - 20 * mm
     center = A4[0] / 2
     for text, size, bold in lines:
         if text:
@@ -1546,7 +1560,8 @@ def pdf_story(page_by_text: dict[str, int]) -> list:
         pdf_paragraph(
             "Для перехода к репозиторию достаточно навести камеру телефона "
             "на QR-код или открыть ссылку в браузере. Репозиторий содержит "
-            "исходный код, автоматические тесты, README.md и материалы отчёта.",
+            "исходный код, автоматические тесты, README.md и материалы отчёта. "
+            "Сведения о репозитории приведены в таблице 9, QR-код — на рисунке 9.",
             BODY_NO_INDENT,
         )
     )
@@ -1574,6 +1589,12 @@ def pdf_story(page_by_text: dict[str, int]) -> list:
     story.append(PageBreak())
     story.append(
         pdf_heading("ПРИЛОЖЕНИЕ 3 — РЕЗУЛЬТАТЫ АВТОМАТИЧЕСКИХ ТЕСТОВ", 1)
+    )
+    story.append(
+        pdf_paragraph(
+            "Полный вывод автоматических тестов приведён в листинге 7.",
+            BODY_NO_INDENT,
+        )
     )
     pytest_text = (DOCS / "pytest_output.txt").read_text(encoding="utf-8")
     story.extend(pdf_code(pytest_text, "Листинг 7 — Полный вывод pytest", 9))
