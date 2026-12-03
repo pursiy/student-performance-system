@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\SystemX\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\SystemX\Documents\Проект по умолчанию\student-performance-system
+collecting ... collected 32 items
+
+tests/test_database.py::test_schema_contains_related_tables PASSED       [  3%]
+tests/test_database.py::test_add_student_creates_group PASSED            [  6%]
+tests/test_database.py::test_duplicate_record_book_is_rejected PASSED    [  9%]
+tests/test_database.py::test_student_update_and_delete PASSED            [ 12%]
+tests/test_database.py::test_discipline_crud PASSED                      [ 15%]
+tests/test_database.py::test_grade_crud_and_cascade PASSED               [ 18%]
+tests/test_database.py::test_search_filter_and_sort PASSED               [ 21%]
+tests/test_database.py::test_analytics PASSED                            [ 25%]
+tests/test_models.py::test_student_normalizes_spaces PASSED              [ 28%]
+tests/test_models.py::test_student_rejects_empty_required_field[full_name] PASSED [ 31%]
+tests/test_models.py::test_student_rejects_empty_required_field[group_name] PASSED [ 34%]
+tests/test_models.py::test_student_rejects_empty_required_field[record_book] PASSED [ 37%]
+tests/test_models.py::test_student_rejects_invalid_email PASSED          [ 40%]
+tests/test_models.py::test_discipline_credits_range PASSED               [ 43%]
+tests/test_models.py::test_grade_validation_and_default_date PASSED      [ 46%]
+tests/test_models.py::test_grade_rejects_invalid_value[1] PASSED         [ 50%]
+tests/test_models.py::test_grade_rejects_invalid_value[6] PASSED         [ 53%]
+tests/test_models.py::test_grade_rejects_invalid_value[4.5] PASSED       [ 56%]
+tests/test_models.py::test_grade_rejects_invalid_value[5] PASSED         [ 59%]
+tests/test_models.py::test_grade_rejects_invalid_date PASSED             [ 62%]
+tests/test_models.py::test_average_grade_and_label PASSED                [ 65%]
+tests/test_services.py::test_register_and_edit_student PASSED            [ 68%]
+tests/test_services.py::test_register_student_validation PASSED          [ 71%]
+tests/test_services.py::test_record_grade_and_average PASSED             [ 75%]
+tests/test_services.py::test_grade_requires_existing_student PASSED      [ 78%]
+tests/test_services.py::test_edit_and_remove_grade PASSED                [ 81%]
+tests/test_services.py::test_transcript_report PASSED                    [ 84%]
+tests/test_services.py::test_ranking_and_debtors PASSED                  [ 87%]
+tests/test_services.py::test_discipline_report PASSED                    [ 90%]
+tests/test_services.py::test_export_grades_csv PASSED                    [ 93%]
+tests/test_services.py::test_student_search_and_filter PASSED            [ 96%]
+tests/test_services.py::test_summary_and_distribution PASSED             [100%]
+
+============================= 32 passed in 0.06s ==============================
