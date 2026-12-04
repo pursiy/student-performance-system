@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import tkinter as tk
 from datetime import date
-from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from .database import DatabaseError, NotFoundError
@@ -166,7 +165,7 @@ class Application(tk.Tk):
         ).pack(anchor="w")
         ttk.Label(
             text_block,
-            text="УП.01 • Python • SQLite • Tkinter",
+            text="УП.01 • Python • MySQL • Tkinter",
             style="Subtitle.TLabel",
         ).pack(anchor="w", pady=(4, 0))
         self.header_stats = tk.Frame(header, background=COLORS["primary"])
@@ -781,7 +780,7 @@ class Application(tk.Tk):
         )
         ttk.Label(
             left,
-            text="Отчёты формируются по данным,\nсохранённым в базе SQLite.",
+            text="Отчёты формируются по данным,\nсохранённым в базе MySQL.",
             foreground=COLORS["muted"],
             justify="left",
         ).pack(anchor="w", pady=(18, 0))
@@ -1258,12 +1257,18 @@ class GradeDialog(BaseDialog):
         self.destroy()
 
 
-def run(db_path: str | Path | None = None) -> None:
+def run(database_name: str | None = None) -> None:
     """Запускает приложение."""
     from .database import DatabaseManager
 
-    path = Path(db_path) if db_path else Path(__file__).resolve().parent.parent / "data" / "university.db"
-    database = DatabaseManager(path)
+    try:
+        database = DatabaseManager(database_name)
+    except DatabaseError as error:
+        root = tk.Tk()
+        root.withdraw()
+        messagebox.showerror("Ошибка подключения к MySQL", str(error))
+        root.destroy()
+        return
     service = UniversityService(database)
     application = Application(service)
     try:

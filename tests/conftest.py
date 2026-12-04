@@ -2,15 +2,23 @@
 
 from __future__ import annotations
 
+import os
+
 import pytest
 
+from app.config import MySQLConfig
 from app.database import DatabaseManager
 from app.services import UniversityService
 
 
 @pytest.fixture()
 def database() -> DatabaseManager:
-    db = DatabaseManager(":memory:")
+    test_database = os.environ.get(
+        "MYSQL_TEST_DATABASE", "student_performance_test"
+    )
+    config = MySQLConfig.from_env().with_database(test_database)
+    db = DatabaseManager(config=config)
+    db.reset()
     yield db
     db.close()
 

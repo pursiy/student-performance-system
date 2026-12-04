@@ -1,8 +1,8 @@
-"""Заполнение базы демонстрационными данными.
+"""Заполнение базы MySQL демонстрационными данными.
 
 Запуск:
     python seed.py
-    python seed.py --keep   # не удалять существующую базу
+    python seed.py --keep   # не удалять существующие таблицы
 """
 
 from __future__ import annotations
@@ -10,12 +10,9 @@ from __future__ import annotations
 import argparse
 import random
 from datetime import date, timedelta
-from pathlib import Path
 
 from app.database import DatabaseManager
 from app.services import UniversityService
-
-DB_PATH = Path(__file__).resolve().parent / "data" / "university.db"
 
 GROUPS = [
     ("ИСП-21", 2, "Информационные системы и программирование"),
@@ -64,11 +61,11 @@ COMMENTS = [
 ]
 
 
-def seed_database(path: Path = DB_PATH, keep_existing: bool = False) -> None:
-    """Создаёт базу и заполняет её демонстрационными данными."""
-    if path.exists() and not keep_existing:
-        path.unlink()
-    database = DatabaseManager(path)
+def seed_database(keep_existing: bool = False) -> None:
+    """Создаёт таблицы и заполняет их демонстрационными данными."""
+    database = DatabaseManager()
+    if not keep_existing:
+        database.reset()
     service = UniversityService(database)
     rng = random.Random(42)
 
@@ -109,7 +106,7 @@ def seed_database(path: Path = DB_PATH, keep_existing: bool = False) -> None:
                 rng.choice(COMMENTS) if rng.random() < 0.45 else "",
             )
 
-    print(f"База данных создана: {path}")
+    print(f"База данных MySQL: {database.config.database}")
     print(
         "Студентов: {students}, дисциплин: {disciplines}, оценок: {grades}".format(
             **service.summary()
@@ -120,7 +117,7 @@ def seed_database(path: Path = DB_PATH, keep_existing: bool = False) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Демонстрационные данные")
-    parser.add_argument("--keep", action="store_true", help="Не удалять базу")
+    parser.add_argument("--keep", action="store_true", help="Не удалять таблицы")
     args = parser.parse_args()
     seed_database(keep_existing=args.keep)
 

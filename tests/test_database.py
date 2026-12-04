@@ -15,12 +15,7 @@ def add_student(database: DatabaseManager, record_book: str = "1001") -> int:
 
 
 def test_schema_contains_related_tables(database: DatabaseManager) -> None:
-    tables = {
-        row["name"]
-        for row in database.connection.execute(
-            "SELECT name FROM sqlite_master WHERE type = 'table'"
-        )
-    }
+    tables = database.table_names()
     assert {"groups", "students", "disciplines", "grades"} <= tables
 
 
