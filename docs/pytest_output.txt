@@ -1,7 +1,7 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\SystemX\AppData\Local\Programs\Python\Python314\python.exe
+platform -- python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\SystemX\Documents\Проект по умолчанию\student-performance-system
+rootdir: <project>
 collecting ... collected 32 items
 
 tests/test_database.py::test_schema_contains_related_tables PASSED       [  3%]
@@ -37,4 +37,4 @@ tests/test_services.py::test_export_grades_csv PASSED                    [ 93%]
 tests/test_services.py::test_student_search_and_filter PASSED            [ 96%]
 tests/test_services.py::test_summary_and_distribution PASSED             [100%]
 
-============================= 32 passed in 0.06s ==============================
+============================= 32 passed in 0.08s ==============================
