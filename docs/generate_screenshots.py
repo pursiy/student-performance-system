@@ -21,7 +21,6 @@ from app.services import UniversityService
 from app.ui import Application
 
 SCREENSHOTS = Path(__file__).resolve().parent / "screenshots"
-DB_PATH = ROOT / "data" / "university.db"
 
 
 def capture(app: Application, name: str) -> None:
@@ -40,7 +39,7 @@ def capture(app: Application, name: str) -> None:
 
 def main() -> None:
     SCREENSHOTS.mkdir(parents=True, exist_ok=True)
-    database = DatabaseManager(DB_PATH)
+    database = DatabaseManager()
     service = UniversityService(database)
     app = Application(service)
     app.geometry("1280x800+40+30")

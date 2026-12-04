@@ -125,8 +125,8 @@ def build_architecture() -> Path:
             (420, 880, 1080, 960),
             "#f1f3f6",
             "#5b7086",
-            "SQLite — data/university.db",
-            "groups  •  students  •  disciplines  •  grades",
+            "MySQL — база данных student_performance",
+            "InnoDB  •  utf8mb4  •  groups, students, disciplines, grades",
             "",
         ),
     ]
@@ -205,7 +205,7 @@ def build_er() -> Path:
     draw.text((55, 30), "ER-диаграмма базы данных", font=font(36, True), fill="#1f3a5f")
     draw.text(
         (55, 80),
-        "Четыре логически связанные таблицы SQLite",
+        "Четыре логически связанные таблицы MySQL (InnoDB)",
         font=font(19),
         fill="#5b7086",
     )

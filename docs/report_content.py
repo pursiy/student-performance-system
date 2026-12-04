@@ -75,7 +75,7 @@ INTRO = [
         "сформулировать функциональные требования к программному продукту;",
         "спроектировать архитектуру приложения и структуру базы данных;",
         "разработать программные модули на языке Python с применением принципов ООП;",
-        "реализовать хранение и обработку данных с использованием SQLite;",
+        "реализовать хранение и обработку данных с использованием MySQL;",
         "разработать пользовательский интерфейс;",
         "обеспечить проверку вводимых данных и обработку исключительных ситуаций;",
         "провести отладку и тестирование программного продукта;",
@@ -212,8 +212,9 @@ SECTIONS = [
                         "русскоязычный интерфейс, время отклика не более одной "
                         "секунды на типовых объёмах данных, сохранение данных "
                         "между запусками, переносимость за счёт использования "
-                        "стандартных библиотек Python, устойчивость к некорректному "
-                        "вводу и отсутствие внешних зависимостей, кроме pytest "
+                        "Python и SQL, устойчивость к некорректному вводу. "
+                        "Для работы приложения требуются сервер MySQL и драйвер "
+                        "mysql-connector-python; pytest используется только "
                         "для тестирования."
                     ),
                     p(
@@ -222,7 +223,7 @@ SECTIONS = [
                         "уникальными, оценка может принимать только значения "
                         "от 2 до 5, а удаление студента или дисциплины не должно "
                         "оставлять «висящих» оценок. Эти правила реализованы "
-                        "одновременно на уровне моделей, сервисов и схемы SQLite."
+                        "одновременно на уровне моделей, сервисов и схемы MySQL."
                     ),
                 ],
             },
@@ -250,13 +251,13 @@ SECTIONS = [
                         "развёртывание и увеличили объём проекта [9]."
                     ),
                     p(
-                        "Для хранения данных использована SQLite — встраиваемая "
-                        "реляционная база данных, входящая в стандартную "
-                        "библиотеку Python. Она не требует отдельного сервера, "
-                        "поддерживает транзакции, внешние ключи, ограничения "
-                        "целостности и SQL-запросы с агрегатными функциями. "
-                        "Этого достаточно для учебного проекта и реальной "
-                        "нагрузки небольшой образовательной организации [6]. "
+                        "Для хранения данных использована MySQL 8.4 — "
+                        "клиент-серверная реляционная СУБД. Она поддерживает "
+                        "транзакции, внешние ключи, ограничения целостности, "
+                        "индексы и SQL-запросы с агрегатными функциями, а также "
+                        "допускает одновременную работу нескольких пользователей. "
+                        "Это соответствует требованиям учебного задания и "
+                        "позволяет развивать систему без замены хранилища [6]. "
                         "Сравнение выбранных средств приведено в таблице 3."
                     ),
                     table(
@@ -265,7 +266,8 @@ SECTIONS = [
                         [
                             ["Python 3.14", "Язык разработки", "Кроссплатформенность, стандартная библиотека"],
                             ["Tkinter", "Графический интерфейс", "Входит в Python, не требует установки"],
-                            ["SQLite", "Хранение данных", "Встраиваемая СУБД, транзакции, SQL"],
+                            ["MySQL 8.4", "Хранение данных", "Клиент-серверная СУБД, InnoDB, транзакции, SQL"],
+                            ["mysql-connector-python", "Драйвер MySQL", "Официальный драйвер для Python"],
                             ["pytest", "Автоматические тесты", "Простой синтаксис, подробные отчёты"],
                             ["Git", "Контроль версий", "История изменений, публикация репозитория"],
                             ["VS Code", "Среда разработки", "Подсветка синтаксиса, отладчик, терминал"],
@@ -306,7 +308,7 @@ SECTIONS = [
                         "работает с окном Tkinter, окно вызывает методы "
                         "UniversityService, сервис проверяет данные и обращается "
                         "к DatabaseManager, а тот выполняет параметризованные "
-                        "SQL-запросы к файлу SQLite. Результаты возвращаются "
+                        "SQL-запросы к базе данных MySQL. Результаты возвращаются "
                         "в виде списков словарей, которые интерфейс отображает "
                         "в таблицах."
                     ),
@@ -369,6 +371,7 @@ SECTIONS = [
 student-performance-system/
 ├── app/
 │   ├── __init__.py
+│   ├── config.py       # параметры подключения к MySQL
 │   ├── models.py       # Student, Discipline, Grade
 │   ├── database.py     # схема, CRUD, SQL-запросы
 │   ├── services.py     # бизнес-логика и отчёты
@@ -378,8 +381,10 @@ student-performance-system/
 │   ├── test_models.py
 │   ├── test_database.py
 │   └── test_services.py
+├── scripts/
+│   └── init_mysql.sql  # создание баз и пользователя MySQL
 ├── docs/               # отчёт, дневник, схемы, скриншоты
-├── data/               # university.db
+├── .env.example        # пример настроек подключения
 ├── main.py
 ├── seed.py
 ├── requirements.txt
@@ -393,11 +398,12 @@ student-performance-system/
                         ["Модуль", "Ответственность"],
                         [
                             ["models.py", "Предметные классы, проверка ФИО, группы, оценки, даты и комментария"],
-                            ["database.py", "Схема SQLite, CRUD-операции, поиск, сортировка, аналитические запросы"],
+                            ["config.py", "Чтение параметров подключения к MySQL из окружения и файла .env"],
+                            ["database.py", "Схема MySQL, CRUD-операции, поиск, сортировка, аналитические запросы"],
                             ["services.py", "Сценарии учёта, расчёт среднего балла, рейтинг, должники, ведомость, CSV"],
                             ["ui.py", "Главное окно, вкладки, таблицы, диалоги, сообщения об ошибках"],
                             ["seed.py", "Заполнение базы демонстрационными данными"],
-                            ["main.py", "Точка входа и выбор файла базы данных"],
+                            ["main.py", "Точка входа и выбор имени базы данных"],
                         ],
                         [3.2, 13.9],
                     ),
@@ -469,23 +475,23 @@ class Grade:
                     code(
                         """
 def student_average(self, student_id: int) -> float | None:
-    row = self.connection.execute(
+    row = self._fetchone(
         "SELECT ROUND(AVG(value), 2) AS average "
-        "FROM grades WHERE student_id = ?",
+        "FROM grades WHERE student_id = %s",
         (student_id,),
-    ).fetchone()
+    )
     return float(row["average"]) if row["average"] is not None else None
 
 def ranking(self) -> list[dict]:
-    return self.connection.execute(
+    return self._fetchall(
         \"\"\"SELECT s.full_name, g.name AS group_name,
                   ROUND(AVG(gr.value), 2) AS average
              FROM students s
-             JOIN groups g ON g.id = s.group_id
+             JOIN `groups` g ON g.id = s.group_id
              JOIN grades gr ON gr.student_id = s.id
-            GROUP BY s.id
+            GROUP BY s.id, s.full_name, g.name
             ORDER BY average DESC\"\"\"
-    ).fetchall()
+    )
                         """,
                         "Листинг 3 — Расчёт среднего балла и рейтинга",
                         9,
@@ -513,34 +519,48 @@ def ranking(self) -> list[dict]:
                 "title": "2.3. Реализация модуля хранения и обработки данных",
                 "blocks": [
                     p(
-                        "Модуль database.py инкапсулирует подключение к SQLite "
+                        "Модуль database.py инкапсулирует подключение к MySQL "
                         "и все SQL-запросы. При создании DatabaseManager "
-                        "открывает соединение, включает поддержку внешних ключей "
-                        "и создаёт таблицы, если они отсутствуют. Схема описана "
-                        "в константе SCHEMA и выполняется через executescript. "
+                        "открывает соединение через mysql-connector-python "
+                        "и создаёт таблицы и индексы, если они отсутствуют. "
+                        "Схема описана в списке SCHEMA_STATEMENTS, а параметры "
+                        "подключения читаются из окружения и файла .env. "
                         "Фрагмент схемы приведён в листинге 4."
                     ),
                     code(
                         """
 CREATE TABLE IF NOT EXISTS students (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    full_name   TEXT NOT NULL,
-    group_id    INTEGER NOT NULL,
-    record_book TEXT NOT NULL UNIQUE,
-    email       TEXT NOT NULL DEFAULT '',
-    FOREIGN KEY (group_id) REFERENCES groups (id)
-);
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    full_name   VARCHAR(120) NOT NULL,
+    group_id    INT NOT NULL,
+    record_book VARCHAR(20) NOT NULL UNIQUE,
+    email       VARCHAR(120) NOT NULL DEFAULT '',
+    created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_students_group (group_id),
+    CONSTRAINT fk_students_group
+        FOREIGN KEY (group_id) REFERENCES `groups` (id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS grades (
-    id            INTEGER PRIMARY KEY AUTOINCREMENT,
-    student_id    INTEGER NOT NULL,
-    discipline_id INTEGER NOT NULL,
-    value         INTEGER NOT NULL CHECK (value BETWEEN 2 AND 5),
-    date          TEXT NOT NULL,
-    comment       TEXT NOT NULL DEFAULT '',
-    FOREIGN KEY (student_id) REFERENCES students (id) ON DELETE CASCADE,
-    FOREIGN KEY (discipline_id) REFERENCES disciplines (id) ON DELETE CASCADE
-);
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    student_id    INT NOT NULL,
+    discipline_id INT NOT NULL,
+    value         TINYINT NOT NULL,
+    date          DATE NOT NULL,
+    comment       VARCHAR(250) NOT NULL DEFAULT '',
+    created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_grades_student (student_id),
+    KEY idx_grades_discipline (discipline_id),
+    KEY idx_grades_date (date),
+    CONSTRAINT chk_grades_value CHECK (value BETWEEN 2 AND 5),
+    CONSTRAINT fk_grades_student
+        FOREIGN KEY (student_id) REFERENCES students (id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_grades_discipline
+        FOREIGN KEY (discipline_id) REFERENCES disciplines (id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
                         """,
                         "Листинг 4 — Фрагмент схемы базы данных",
                         8.5,
@@ -566,16 +586,16 @@ def add_student(self, student: Student) -> int:
     student.validate()
     group_id = self.get_or_create_group(student.group_name)
     try:
-        with self.transaction() as connection:
-            cursor = connection.execute(
+        with self.transaction() as cursor:
+            cursor.execute(
                 \"\"\"INSERT INTO students
                        (full_name, group_id, record_book, email)
-                   VALUES (?, ?, ?, ?)\"\"\",
+                   VALUES (%s, %s, %s, %s)\"\"\",
                 (student.full_name, group_id,
                  student.record_book, student.email),
             )
             return int(cursor.lastrowid)
-    except sqlite3.IntegrityError as error:
+    except mysql.connector.IntegrityError as error:
         raise DatabaseError("Зачётная книжка уже существует.") from error
                         """,
                         "Листинг 5 — Добавление студента",
@@ -674,7 +694,7 @@ def add_student(self, student: Student) -> int:
                         [
                             ["Пустое обязательное поле", "ValidationError, сообщение пользователю"],
                             ["Некорректная оценка или дата", "Проверка модели, форма не закрывается"],
-                            ["Дублирование зачётной книжки", "sqlite3.IntegrityError → DatabaseError"],
+                            ["Дублирование зачётной книжки", "mysql.connector.IntegrityError → DatabaseError"],
                             ["Удаление несуществующей записи", "NotFoundError"],
                             ["Ошибка файловой системы при экспорте", "OSError, сообщение об ошибке"],
                             ["Неожиданное исключение", "Защита на уровне сервиса и интерфейса"],
@@ -699,7 +719,7 @@ def add_student(self, student: Student) -> int:
                         "Тестирование включало модульные, интеграционные "
                         "и функциональные проверки. Модульные тесты проверяют "
                         "валидацию моделей и отдельные методы, интеграционные — "
-                        "совместную работу сервисов и SQLite, функциональные — "
+                        "совместную работу сервисов и MySQL, функциональные — "
                         "пользовательские сценарии через интерфейс. "
                         "Автоматические тесты запускаются командой "
                         "python -m pytest -v [12]. Основные сценарии проверки "
@@ -837,7 +857,7 @@ tests/test_services.py ...........                                  [100%]
                         [
                             ["1", "chore: инициализация структуры проекта", "Каталоги, .gitignore, requirements.txt"],
                             ["2", "feat: модели предметной области и валидация", "Student, Discipline, Grade"],
-                            ["3", "feat: схема SQLite и слой доступа к данным", "DatabaseManager, CRUD, индексы"],
+                            ["3", "feat: схема MySQL и слой доступа к данным", "DatabaseManager, CRUD, индексы"],
                             ["4", "feat: бизнес-логика, отчёты и экспорт", "UniversityService, аналитика, CSV"],
                             ["5", "feat: графический интерфейс Tkinter", "Вкладки, таблицы, диалоги"],
                             ["6", "feat: демонстрационные данные", "seed.py, 15 студентов, 105 оценок"],
@@ -880,7 +900,7 @@ CONCLUSION = [
         "студентов и дисциплин, сохраняет оценки, рассчитывает средний балл, "
         "формирует ведомости, рейтинг и список задолженностей, экспортирует "
         "данные в CSV. Приложение использует графический интерфейс Tkinter "
-        "и базу данных SQLite."
+        "и базу данных MySQL."
     ),
     p("В соответствии с поставленными задачами получены следующие результаты:"),
     bullets(
@@ -930,7 +950,7 @@ SOURCES = [
     "Документация Git [Электронный ресурс]. — Режим доступа: https://git-scm.com/doc (дата обращения: 01.12.2026).",
     "Документация GitHub [Электронный ресурс]. — Режим доступа: https://docs.github.com (дата обращения: 01.12.2026).",
     "Документация Python 3 [Электронный ресурс]. — Режим доступа: https://docs.python.org/3/ (дата обращения: 01.12.2026).",
-    "Документация SQLite [Электронный ресурс]. — Режим доступа: https://www.sqlite.org/docs.html (дата обращения: 01.12.2026).",
+    "Документация MySQL 8.4 [Электронный ресурс]. — Режим доступа: https://dev.mysql.com/doc/ (дата обращения: 01.12.2026).",
     "Методические указания по подготовке отчёта по практике / ЧУПО «Высшая школа предпринимательства». — Тверь, 2024. — 20 с.",
     "Питонический стиль кода PEP 8 [Электронный ресурс]. — Режим доступа: https://peps.python.org/pep-0008/ (дата обращения: 01.12.2026).",
     "Практическое руководство по Tkinter [Электронный ресурс]. — Режим доступа: https://docs.python.org/3/library/tkinter.html (дата обращения: 01.12.2026).",
