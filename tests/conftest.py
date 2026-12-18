@@ -31,7 +31,7 @@ def service(database: DatabaseManager) -> UniversityService:
 @pytest.fixture()
 def filled_service(service: UniversityService) -> UniversityService:
     """Небольшой набор связанных данных для сценарных тестов."""
-    service.register_student("Иванов Иван Иванович", "ИСП-21", "1001", "ivanov@test.ru")
+    service.register_student("Бокарев Валерий Вячеславович", "ИСП-21", "1001", "bokarev@test.ru")
     service.register_student("Петрова Анна Сергеевна", "ИСП-21", "1002", "petrova@test.ru")
     service.register_student("Сидоров Олег Павлович", "ИСП-22", "1003", "sidorov@test.ru")
     service.add_discipline("Программирование на Python", "Ткачев П.С.", 4)

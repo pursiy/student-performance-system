@@ -15,16 +15,16 @@ from app.models import (
 
 
 def test_student_normalizes_spaces() -> None:
-    student = Student("  Иванов   Иван  ", " ИСП-21 ", " 1001 ")
+    student = Student("  Бокарев   Валерий  ", " ИСП-21 ", " 1001 ")
     student.validate()
-    assert student.full_name == "Иванов Иван"
+    assert student.full_name == "Бокарев Валерий"
     assert student.group_name == "ИСП-21"
 
 
 @pytest.mark.parametrize("field", ["full_name", "group_name", "record_book"])
 def test_student_rejects_empty_required_field(field: str) -> None:
     values = {
-        "full_name": "Иванов Иван",
+        "full_name": "Бокарев Валерий",
         "group_name": "ИСП-21",
         "record_book": "1001",
     }
@@ -34,7 +34,7 @@ def test_student_rejects_empty_required_field(field: str) -> None:
 
 
 def test_student_rejects_invalid_email() -> None:
-    student = Student("Иванов Иван", "ИСП-21", "1001", "invalid-email")
+    student = Student("Бокарев Валерий", "ИСП-21", "1001", "invalid-email")
     with pytest.raises(ValidationError):
         student.validate()
 

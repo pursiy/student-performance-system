@@ -10,7 +10,7 @@ from app.models import Discipline, Grade, Student
 
 def add_student(database: DatabaseManager, record_book: str = "1001") -> int:
     return database.add_student(
-        Student("Иванов Иван Иванович", "ИСП-21", record_book, "ivanov@test.ru")
+        Student("Бокарев Валерий Вячеславович", "ИСП-21", record_book, "bokarev@test.ru")
     )
 
 

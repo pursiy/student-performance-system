@@ -13,11 +13,11 @@ from app.services import UniversityService
 
 def test_register_and_edit_student(service: UniversityService) -> None:
     student_id = service.register_student(
-        "Иванов Иван Иванович", "ИСП-21", "1001", "ivanov@test.ru"
+        "Бокарев Валерий Вячеславович", "ИСП-21", "1001", "bokarev@test.ru"
     )
-    service.edit_student(student_id, "Иванов И.И.", "ИСП-22", "1001", "")
+    service.edit_student(student_id, "Бокарев В.В.", "ИСП-22", "1001", "")
     student = service.student(student_id)
-    assert student["full_name"] == "Иванов И.И."
+    assert student["full_name"] == "Бокарев В.В."
     assert student["group_name"] == "ИСП-22"
 
 
@@ -27,7 +27,7 @@ def test_register_student_validation(service: UniversityService) -> None:
 
 
 def test_record_grade_and_average(service: UniversityService) -> None:
-    student_id = service.register_student("Иванов Иван", "ИСП-21", "1001")
+    student_id = service.register_student("Бокарев Валерий", "ИСП-21", "1001")
     discipline_id = service.add_discipline("Python", "Ткачев П.С.", 4)
     service.record_grade(student_id, discipline_id, 5, "2026-09-01")
     service.record_grade(student_id, discipline_id, 4, "2026-09-02")
@@ -42,7 +42,7 @@ def test_grade_requires_existing_student(service: UniversityService) -> None:
 
 
 def test_edit_and_remove_grade(service: UniversityService) -> None:
-    student_id = service.register_student("Иванов Иван", "ИСП-21", "1001")
+    student_id = service.register_student("Бокарев Валерий", "ИСП-21", "1001")
     discipline_id = service.add_discipline("Python", "Ткачев П.С.", 4)
     grade_id = service.record_grade(student_id, discipline_id, 3, "2026-09-01")
     service.edit_grade(grade_id, student_id, discipline_id, 5, "2026-09-02", "")
@@ -53,7 +53,7 @@ def test_edit_and_remove_grade(service: UniversityService) -> None:
 
 def test_transcript_report(filled_service: UniversityService) -> None:
     report = filled_service.transcript(1)
-    assert report["student"]["full_name"] == "Иванов Иван Иванович"
+    assert report["student"]["full_name"] == "Бокарев Валерий Вячеславович"
     assert len(report["rows"]) == 2
     assert report["average"] == 4.5
     assert "ВЕДОМОСТЬ СТУДЕНТА" in filled_service.transcript_text(1)
@@ -61,7 +61,7 @@ def test_transcript_report(filled_service: UniversityService) -> None:
 
 def test_ranking_and_debtors(filled_service: UniversityService) -> None:
     ranking = filled_service.ranking()
-    assert ranking[0]["full_name"] == "Иванов Иван Иванович"
+    assert ranking[0]["full_name"] == "Бокарев Валерий Вячеславович"
     debtors = filled_service.debtors()
     assert any(row["full_name"] == "Сидоров Олег Павлович" for row in debtors)
     assert "РЕЙТИНГ СТУДЕНТОВ" in filled_service.ranking_text()

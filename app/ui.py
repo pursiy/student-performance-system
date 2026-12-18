@@ -11,14 +11,17 @@ from .models import ValidationError
 from .services import UniversityService
 
 COLORS = {
-    "primary": "#1f3a5f",
-    "primary_light": "#2d5488",
-    "accent": "#e8a33d",
-    "background": "#f3f6fa",
+    "primary": "#102a43",
+    "primary_light": "#1c4a72",
+    "accent": "#13a89e",
+    "accent_hover": "#0f8f87",
+    "background": "#eef3f8",
     "surface": "#ffffff",
-    "muted": "#6b7a8f",
-    "danger": "#b03a2e",
-    "success": "#24704a",
+    "muted": "#71849a",
+    "border": "#d7e2ec",
+    "text": "#203349",
+    "danger": "#c0392b",
+    "success": "#1e8449",
 }
 
 
@@ -46,6 +49,7 @@ class Application(tk.Tk):
     def _configure_styles(self) -> None:
         style = ttk.Style(self)
         style.theme_use("clam")
+
         style.configure("TFrame", background=COLORS["background"])
         style.configure(
             "Card.TFrame",
@@ -55,143 +59,180 @@ class Application(tk.Tk):
         style.configure(
             "TLabel",
             background=COLORS["background"],
-            foreground="#243447",
+            foreground=COLORS["text"],
             font=("Segoe UI", 10),
         )
         style.configure(
             "Card.TLabel",
             background=COLORS["surface"],
-            foreground="#243447",
+            foreground=COLORS["text"],
             font=("Segoe UI", 10),
         )
         style.configure(
             "Title.TLabel",
             background=COLORS["primary"],
             foreground="#ffffff",
-            font=("Segoe UI Semibold", 20),
+            font=("Segoe UI Semibold", 19),
         )
         style.configure(
             "Subtitle.TLabel",
             background=COLORS["primary"],
-            foreground="#cfe0f4",
+            foreground="#aac7dd",
             font=("Segoe UI", 10),
         )
         style.configure(
             "Section.TLabel",
             background=COLORS["background"],
             foreground=COLORS["primary"],
-            font=("Segoe UI Semibold", 13),
-        )
-        style.configure(
-            "Stat.TLabel",
-            background=COLORS["surface"],
-            foreground=COLORS["primary"],
-            font=("Segoe UI Semibold", 18),
-        )
-        style.configure(
-            "StatCaption.TLabel",
-            background=COLORS["surface"],
-            foreground=COLORS["muted"],
-            font=("Segoe UI", 9),
+            font=("Segoe UI Semibold", 12),
         )
         style.configure(
             "TButton",
             font=("Segoe UI", 10),
-            padding=(12, 7),
+            padding=(14, 8),
+            borderwidth=0,
+            foreground=COLORS["primary"],
         )
+        style.map("TButton", background=[("active", "#dfe9f2")])
+        style.configure(
+            "Primary.TButton",
+            background=COLORS["primary_light"],
+            foreground="#ffffff",
+            font=("Segoe UI Semibold", 10),
+            padding=(14, 8),
+            borderwidth=0,
+        )
+        style.map("Primary.TButton", background=[("active", "#2a5d8c")])
         style.configure(
             "Accent.TButton",
             background=COLORS["accent"],
-            foreground="#1c2733",
+            foreground="#ffffff",
             font=("Segoe UI Semibold", 10),
-            padding=(12, 7),
+            padding=(14, 8),
+            borderwidth=0,
         )
-        style.map("Accent.TButton", background=[("active", "#f2b95c")])
+        style.map("Accent.TButton", background=[("active", COLORS["accent_hover"])])
         style.configure(
             "Danger.TButton",
-            background="#f6dfdb",
+            background="#fdecea",
             foreground=COLORS["danger"],
             font=("Segoe UI", 10),
-            padding=(12, 7),
+            padding=(14, 8),
+            borderwidth=0,
         )
-        style.map("Danger.TButton", background=[("active", "#efc8c2")])
+        style.map("Danger.TButton", background=[("active", "#f8d7d2")])
         style.configure(
             "Treeview",
             background=COLORS["surface"],
             fieldbackground=COLORS["surface"],
-            foreground="#1f2d3d",
-            rowheight=29,
+            foreground=COLORS["text"],
+            rowheight=30,
             font=("Segoe UI", 10),
             borderwidth=0,
         )
         style.configure(
             "Treeview.Heading",
-            background="#dce7f3",
+            background="#e6eef6",
             foreground=COLORS["primary"],
             font=("Segoe UI Semibold", 10),
-            padding=(6, 7),
+            padding=(8, 8),
+            borderwidth=0,
         )
         style.map(
             "Treeview",
-            background=[("selected", "#cfe0f4")],
-            foreground=[("selected", "#10243d")],
+            background=[("selected", "#bfe6e1")],
+            foreground=[("selected", COLORS["primary"])],
         )
         style.configure("TNotebook", background=COLORS["background"], borderwidth=0)
         style.configure(
             "TNotebook.Tab",
             font=("Segoe UI Semibold", 10),
-            padding=(20, 10),
-            background="#dfe8f2",
-            foreground="#3b4b5e",
+            padding=(22, 12),
+            background="#dbe6f0",
+            foreground="#54697f",
+            borderwidth=0,
         )
         style.map(
             "TNotebook.Tab",
             background=[("selected", COLORS["surface"])],
             foreground=[("selected", COLORS["primary"])],
         )
-        style.configure("TEntry", padding=6)
-        style.configure("TCombobox", padding=5)
+        style.configure("TEntry", padding=7, fieldbackground=COLORS["surface"])
+        style.configure("TCombobox", padding=6, fieldbackground=COLORS["surface"])
 
     def _build_header(self) -> None:
-        header = tk.Frame(self, background=COLORS["primary"], height=104)
+        header = tk.Frame(self, background=COLORS["primary"], height=112)
         header.pack(fill="x")
         header.pack_propagate(False)
+
         text_block = tk.Frame(header, background=COLORS["primary"])
-        text_block.pack(side="left", padx=28, pady=16)
+        text_block.pack(side="left", padx=(28, 12), pady=18)
         ttk.Label(
             text_block,
             text="Система учёта успеваемости студентов",
             style="Title.TLabel",
         ).pack(anchor="w")
+        tk.Frame(text_block, background=COLORS["accent"], height=3, width=190).pack(
+            anchor="w", pady=(8, 6)
+        )
         ttk.Label(
             text_block,
-            text="УП.01 • Python • MySQL • Tkinter",
+            text="УЧЕБНАЯ ПРАКТИКА УП.01  •  PYTHON  •  MYSQL  •  TKINTER",
             style="Subtitle.TLabel",
-        ).pack(anchor="w", pady=(4, 0))
-        self.header_stats = tk.Frame(header, background=COLORS["primary"])
-        self.header_stats.pack(side="right", padx=28)
-        self.header_stats_label = tk.Label(
-            self.header_stats,
-            text="",
-            background=COLORS["primary"],
-            foreground="#ffffff",
-            font=("Segoe UI", 10),
-            justify="right",
-        )
-        self.header_stats_label.pack(anchor="e")
+        ).pack(anchor="w")
+
+        stats = tk.Frame(header, background=COLORS["primary"])
+        stats.pack(side="right", padx=(8, 24))
+        self.stat_labels: dict[str, tk.Label] = {}
+        for key, caption in (
+            ("students", "СТУДЕНТЫ"),
+            ("disciplines", "ДИСЦИПЛИНЫ"),
+            ("grades", "ОЦЕНКИ"),
+            ("average", "СРЕДНИЙ БАЛЛ"),
+        ):
+            card = tk.Frame(stats, background=COLORS["surface"], padx=12, pady=7)
+            card.pack(side="left", padx=4)
+            tk.Frame(card, background=COLORS["accent"], height=3).pack(
+                fill="x", pady=(0, 5)
+            )
+            value = tk.Label(
+                card,
+                text="—",
+                background=COLORS["surface"],
+                foreground=COLORS["primary"],
+                font=("Segoe UI Semibold", 16),
+            )
+            value.pack(anchor="w")
+            tk.Label(
+                card,
+                text=caption,
+                background=COLORS["surface"],
+                foreground=COLORS["muted"],
+                font=("Segoe UI", 8),
+            ).pack(anchor="w")
+            self.stat_labels[key] = value
 
     def _build_status_bar(self) -> None:
-        bar = tk.Frame(self, background="#dce7f3", height=30)
+        bar = tk.Frame(self, background=COLORS["primary"], height=32)
         bar.pack(fill="x", side="bottom")
         bar.pack_propagate(False)
+        dot = tk.Canvas(
+            bar,
+            width=12,
+            height=12,
+            background=COLORS["primary"],
+            highlightthickness=0,
+        )
+        dot.create_oval(2, 2, 10, 10, fill=COLORS["accent"], outline="")
+        dot.pack(side="left", padx=(18, 4))
         self.status_label = tk.Label(
             bar,
             text="Готово",
-            background="#dce7f3",
-            foreground="#33475e",
+            background=COLORS["primary"],
+            foreground="#dce8f4",
             font=("Segoe UI", 9),
             anchor="w",
-            padx=16,
+            padx=4,
         )
         self.status_label.pack(fill="both", expand=True)
 
@@ -199,8 +240,11 @@ class Application(tk.Tk):
     # Вкладки
     # ------------------------------------------------------------------
     def _build_notebook(self) -> None:
-        container = ttk.Frame(self, padding=(18, 14, 18, 8))
+        container = ttk.Frame(self, padding=(18, 12, 18, 10))
         container.pack(fill="both", expand=True)
+        tk.Frame(container, background=COLORS["accent"], height=3).pack(
+            fill="x", pady=(0, 8)
+        )
         self.notebook = ttk.Notebook(container)
         self.notebook.pack(fill="both", expand=True)
         self.students_tab = ttk.Frame(self.notebook, padding=14)
@@ -263,6 +307,7 @@ class Application(tk.Tk):
         self.students_tree = ttk.Treeview(
             table_frame, columns=columns, show="headings", height=16
         )
+        self.students_tree.tag_configure("oddrow", background="#f5f8fb")
         headings = {
             "id": ("ID", 55, "center"),
             "full_name": ("ФИО студента", 330, "w"),
@@ -310,7 +355,7 @@ class Application(tk.Tk):
             group_name=group,
         )
         self.students_tree.delete(*self.students_tree.get_children())
-        for row in rows:
+        for index, row in enumerate(rows):
             average = (
                 f"{float(row['average']):.2f}"
                 if row["average"] is not None
@@ -328,6 +373,7 @@ class Application(tk.Tk):
                     row["email"],
                     average,
                 ),
+                tags=("oddrow",) if index % 2 else (),
             )
         groups = ["Все группы"] + [item["name"] for item in self.service.groups()]
         self.student_group_box.configure(values=groups)
@@ -422,6 +468,7 @@ class Application(tk.Tk):
         self.disciplines_tree = ttk.Treeview(
             table_frame, columns=columns, show="headings", height=16
         )
+        self.disciplines_tree.tag_configure("oddrow", background="#f5f8fb")
         headings = {
             "id": ("ID", 55, "center"),
             "name": ("Дисциплина", 360, "w"),
@@ -460,7 +507,7 @@ class Application(tk.Tk):
     def refresh_disciplines(self) -> None:
         rows = self.service.disciplines(search=self.discipline_search.get())
         self.disciplines_tree.delete(*self.disciplines_tree.get_children())
-        for row in rows:
+        for index, row in enumerate(rows):
             average = (
                 f"{float(row['average']):.2f}"
                 if row["average"] is not None
@@ -478,6 +525,7 @@ class Application(tk.Tk):
                     average,
                     row["grades_count"],
                 ),
+                tags=("oddrow",) if index % 2 else (),
             )
         self.disciplines_summary.configure(
             text=f"Найдено дисциплин: {len(rows)}"
@@ -591,6 +639,7 @@ class Application(tk.Tk):
         self.grades_tree = ttk.Treeview(
             table_frame, columns=columns, show="headings", height=14
         )
+        self.grades_tree.tag_configure("oddrow", background="#f5f8fb")
         headings = {
             "id": ("ID", 50, "center"),
             "date": ("Дата", 100, "center"),
@@ -640,7 +689,7 @@ class Application(tk.Tk):
             search=self.grade_search.get(),
         )
         self.grades_tree.delete(*self.grades_tree.get_children())
-        for row in rows:
+        for index, row in enumerate(rows):
             self.grades_tree.insert(
                 "",
                 "end",
@@ -653,6 +702,7 @@ class Application(tk.Tk):
                     row["value"],
                     row["comment"],
                 ),
+                tags=("oddrow",) if index % 2 else (),
             )
         self.grades_summary.configure(text=f"Найдено оценок: {len(rows)}")
         if student_id:
@@ -790,9 +840,9 @@ class Application(tk.Tk):
         self.report_text = tk.Text(
             right,
             wrap="none",
-            font=("Cascadia Mono", 10),
-            background="#ffffff",
-            foreground="#1f2d3d",
+            font=("Consolas", 10),
+            background="#fbfdff",
+            foreground=COLORS["text"],
             relief="flat",
             padx=18,
             pady=16,
@@ -904,13 +954,10 @@ class Application(tk.Tk):
 
     def _refresh_header(self) -> None:
         summary = self.service.summary()
-        self.header_stats_label.configure(
-            text=(
-                f"Студентов: {summary['students']}   |   "
-                f"Дисциплин: {summary['disciplines']}   |   "
-                f"Средний балл: {summary['average']:.2f}"
-            )
-        )
+        self.stat_labels["students"].configure(text=str(summary["students"]))
+        self.stat_labels["disciplines"].configure(text=str(summary["disciplines"]))
+        self.stat_labels["grades"].configure(text=str(summary["grades"]))
+        self.stat_labels["average"].configure(text=f"{summary['average']:.2f}")
 
     def _set_status(self, message: str) -> None:
         self.status_label.configure(text=message)
@@ -928,6 +975,7 @@ class BaseDialog(tk.Toplevel):
         self.transient(parent)
         self.grab_set()
         self.protocol("WM_DELETE_WINDOW", self.destroy)
+        tk.Frame(self, background=COLORS["accent"], height=4).pack(fill="x")
 
     def _finish(self) -> None:
         self.update_idletasks()
