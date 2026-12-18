@@ -123,7 +123,6 @@ student-performance-system/
 │   └── test_services.py
 ├── scripts/
 │   └── init_mysql.sql   # создание баз и пользователя MySQL
-├── docs/                # отчёт, дневник, индивидуальное задание
 ├── .env.example         # пример настроек подключения
 ├── main.py              # точка входа
 ├── seed.py              # демонстрационные данные
